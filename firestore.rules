@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    // Echtes Konto (Google oder E-Mail), kein anonymer Gast
+    function member() {
+      return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    match /lists/{listId} {
+      function ownsList() {
+        return member() && resource.data.ownerId == request.auth.uid;
+      }
+      function validList() {
+        return request.resource.data.ownerId == request.auth.uid
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 60;
+      }
+
+      // Wer den Link (die ID) kennt, darf die Liste sehen – auch Gäste.
+      allow get: if signedIn();
+      allow list: if member() && resource.data.ownerId == request.auth.uid;
+      allow create: if member() && validList();
+      allow update: if ownsList() && validList();
+      allow delete: if ownsList();
+
+      match /items/{itemId} {
+        function ownsParent() {
+          return member()
+            && get(/databases/$(db)/documents/lists/$(listId)).data.ownerId == request.auth.uid;
+        }
+        // Gäste dürfen nur "gekauft" setzen, sonst nichts ändern.
+        function markPurchased() {
+          return signedIn()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['purchased', 'purchasedAt'])
+            && resource.data.purchased == false
+            && request.resource.data.purchased == true
+            && request.resource.data.purchasedAt == request.time;
+        }
+        function validItem() {
+          return request.resource.data.title is string
+            && request.resource.data.title.size() <= 200
+            && request.resource.data.url is string
+            && request.resource.data.url.size() <= 2000
+            && request.resource.data.purchased is bool;
+        }
+
+        allow read: if signedIn();
+        allow create: if ownsParent() && validItem() && request.resource.data.purchased == false;
+        allow update: if (ownsParent() && validItem()) || markPurchased();
+        allow delete: if ownsParent();
+      }
+    }
+  }
+}
