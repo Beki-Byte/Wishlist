@@ -16,20 +16,37 @@ export default function Shared() {
   const [items, setItems] = useState<Item[]>([]);
   const [open, setOpen] = useState<Item | null>(null);
   const [confirm, setConfirm] = useState(false);
+  // Laden hat nicht geklappt (Anmeldung oder Internet), das heißt nicht, dass die Liste weg ist
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   // Gäste werden unsichtbar anonym angemeldet, damit sie lesen und "gekauft" setzen können
   useEffect(() => {
-    if (ready && !user) signInAnonymously(auth).catch(() => setList(null));
-  }, [ready, user]);
+    if (ready && !user) signInAnonymously(auth).catch(() => setFailed(true));
+  }, [ready, user, attempt]);
 
   useEffect(() => {
     if (!user) return;
     getDoc(doc(db, 'lists', listId))
       .then((d) => setList(d.exists() ? ({ id: d.id, ...d.data() } as WishList) : null))
-      .catch(() => setList(null));
+      .catch(() => setFailed(true));
     return subscribeOpenItems(listId, setItems);
-  }, [user, listId]);
+  }, [user, listId, attempt]);
 
+  const retry = () => {
+    setFailed(false);
+    setList(undefined);
+    setAttempt((n) => n + 1);
+  };
+
+  if (failed)
+    return (
+      <main className="screen center-screen">
+        <Logo size={140} />
+        <p className="muted center pad">{t('loadFailed')}</p>
+        <button className="btn btn-primary" onClick={retry}>{t('retry')}</button>
+      </main>
+    );
   if (list === undefined) return <Spinner />;
   if (list === null)
     return (
