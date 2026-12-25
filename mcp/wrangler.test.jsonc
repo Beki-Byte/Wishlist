@@ -1,0 +1,9 @@
+// Nur für lokale Tests (Firebase-Emulatoren auf 127.0.0.1)
+{
+  "name": "wishlist-mcp-test",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "local-test" }],
+  "vars": { "APP_URL": "http://localhost:5173", "EMULATORS": "1" }
+}

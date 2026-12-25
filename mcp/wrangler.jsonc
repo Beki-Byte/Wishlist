@@ -1,0 +1,11 @@
+{
+  "name": "wishlist-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+  "vars": {
+    // Firebase Hosting der App. Die öffentliche Web-Config holt der Server von dort.
+    "APP_URL": "https://wishlist-f8d95.web.app"
+  }
+}
