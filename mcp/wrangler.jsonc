@@ -3,7 +3,7 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "e1c1b578c7544fab9ac3f2ddcdeaa6e9" }],
   "vars": {
     // Firebase Hosting der App. Die öffentliche Web-Config holt der Server von dort.
     "APP_URL": "https://wishlist-f8d95.web.app"
