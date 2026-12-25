@@ -31,7 +31,6 @@ npm run dev                # lokal testen: http://localhost:5173
 
 npm install -g firebase-tools
 firebase login
-firebase use --add         # dein Projekt auswählen
 npm run build
 firebase deploy            # lädt App + Datenbank-Regeln hoch
 ```
