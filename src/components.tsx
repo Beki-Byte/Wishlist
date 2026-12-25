@@ -75,6 +75,7 @@ const icon = (d: ReactNode) => (
 );
 export const IconHome = () => icon(<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />);
 export const IconStar = () => icon(<path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.4 6L12 16.2 6.5 19.3l1.4-6L3.3 9.2l6.1-.6z" />);
+export const IconBag = () => icon(<><path d="M5 8h14l-1 12H6z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>);
 export const IconMore = () => icon(<><circle cx="12" cy="8" r="4" /><path d="M4 21c1.3-4 4.4-6 8-6s6.7 2 8 6" /></>);
 export const IconBack = () => icon(<path d="M15 5l-7 7 7 7" />);
 export const IconPlus = () => icon(<path d="M12 5v14M5 12h14" />);
@@ -107,6 +108,10 @@ export function BottomNav() {
       <button className="nav-plus" onClick={() => nav('/add')} aria-label={t('addWish')}>
         <IconPlus />
       </button>
+      <NavLink to="/discover" className="nav-item">
+        <IconBag />
+        <span>{t('navDiscover')}</span>
+      </NavLink>
       <NavLink to="/more" className="nav-item">
         <IconMore />
         <span>{t('navMore')}</span>

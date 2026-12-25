@@ -268,7 +268,7 @@ a { color: inherit; }
 .bottom-nav {
   position: fixed; bottom: 0; left: 50%; translate: -50% 0;
   width: min(480px, 100%);
-  display: grid; grid-template-columns: 1fr 1fr 76px 1fr;
+  display: grid; grid-template-columns: 1fr 1fr 76px 1fr 1fr;
   align-items: center;
   padding: 8px 10px calc(env(safe-area-inset-bottom) + 10px);
   background: rgba(255, 248, 238, 0.96);
@@ -322,3 +322,23 @@ a { color: inherit; }
 }
 .spin { animation: spin 1.4s linear infinite; }
 @keyframes spin { to { rotate: 360deg; } }
+
+/* ---------- Entdecken ---------- */
+.small-sub { font-size: 16px; margin-top: -4px; }
+.query { font-size: 21px; color: var(--rose-deep); }
+.shops { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 2px; }
+.shop {
+  position: relative;
+  min-height: 92px;
+  display: grid; place-items: center;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s;
+}
+.shop:active { transform: scale(0.96); }
+.shop.wide { grid-column: 1 / -1; min-height: 70px; }
+.shop-name { font-family: var(--serif); font-weight: 700; font-size: 22px; color: var(--ink); background: rgba(255, 253, 247, 0.85); padding: 4px 12px; rotate: -2deg; }
+.shop-star { position: absolute; top: 8px; right: 10px; rotate: 14deg; }
+.how { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.how p { margin: 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.how-title { font-size: 18px; }

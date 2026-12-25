@@ -91,6 +91,20 @@ const de = {
   cat_tech: 'Technik',
   cat_home: 'Deko',
   cat_other: 'Sonstiges',
+  navDiscover: 'Entdecken',
+  discoverSub: 'Stöber im Shop. Was dir gefällt, schickst du mit „Teilen“ an Wishlist.',
+  discoverSearch: 'Wonach suchst du?',
+  discoverIn: 'Suchen in',
+  howShare: 'So landet ein Produkt in deiner Liste',
+  howAndroid: 'Einmalig: Im Chrome-Menü (⋮) „Zum Startbildschirm hinzufügen“ bzw. „App installieren“. Danach taucht Wishlist überall beim Teilen auf: in Instagram, Amazon, Shein, Temu, AliExpress und im Browser.',
+  howIos: 'Auf dem iPhone geht das mit einem Kurzbefehl: App „Kurzbefehle“ → + → Aktion „URL“ und dort einfügen: https://wishlist-f8d95.web.app/add?url= und danach „Kurzbefehleingabe“. Dann Aktion „URLs öffnen“ hinzufügen. Oben über ⓘ „Im Share-Sheet anzeigen“ einschalten und als Name „Wishlist“ eingeben.',
+  howCopy: 'Oder: Link kopieren, hier auf + tippen und einfügen.',
+  q_fashion: 'Damenmode',
+  q_beauty: 'Beauty',
+  q_books: 'Bücher Bestseller',
+  q_tech: 'Gadgets',
+  q_home: 'Deko Wohnzimmer',
+  q_other: 'Geschenkideen',
 };
 
 type Dict = typeof de;
@@ -179,6 +193,20 @@ const en: Dict = {
   cat_tech: 'Tech',
   cat_home: 'Home',
   cat_other: 'Other',
+  navDiscover: 'Discover',
+  discoverSub: 'Browse the shops. Send whatever you like to Wishlist with “Share”.',
+  discoverSearch: 'What are you looking for?',
+  discoverIn: 'Search on',
+  howShare: 'How a product gets into your list',
+  howAndroid: 'Once: in the Chrome menu (⋮) tap “Add to Home screen” or “Install app”. After that, Wishlist shows up whenever you share: in Instagram, Amazon, Shein, Temu, AliExpress and in the browser.',
+  howIos: 'On iPhone use a shortcut: “Shortcuts” app → + → action “URL” and enter: https://wishlist-f8d95.web.app/add?url= followed by “Shortcut Input”. Then add the action “Open URLs”. Under ⓘ turn on “Show in Share Sheet” and name it “Wishlist”.',
+  howCopy: 'Or: copy the link, tap + here and paste it.',
+  q_fashion: 'women fashion',
+  q_beauty: 'beauty',
+  q_books: 'books bestsellers',
+  q_tech: 'gadgets',
+  q_home: 'home decor',
+  q_other: 'gift ideas',
 };
 
 const tr: Dict = {
@@ -265,6 +293,20 @@ const tr: Dict = {
   cat_tech: 'Teknoloji',
   cat_home: 'Dekor',
   cat_other: 'Diğer',
+  navDiscover: 'Keşfet',
+  discoverSub: 'Mağazalarda gez. Beğendiğin şeyi “Paylaş” ile Wishlist’e gönder.',
+  discoverSearch: 'Ne arıyorsun?',
+  discoverIn: 'Şurada ara',
+  howShare: 'Bir ürün listene nasıl eklenir',
+  howAndroid: 'Bir kez: Chrome menüsünde (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”ye dokun. Sonra Wishlist her paylaşımda görünür: Instagram, Amazon, Shein, Temu, AliExpress ve tarayıcıda.',
+  howIos: 'iPhone’da kısayol ile: “Kestirmeler” uygulaması → + → “URL” eylemi ve şunu yaz: https://wishlist-f8d95.web.app/add?url= ardından “Kestirme Girdisi”. Sonra “URL’leri Aç” eylemini ekle. ⓘ altında “Paylaşma Sayfasında Göster”i aç ve adını “Wishlist” koy.',
+  howCopy: 'Ya da: linki kopyala, burada +’ya dokun ve yapıştır.',
+  q_fashion: 'kadın giyim',
+  q_beauty: 'kozmetik',
+  q_books: 'çok satan kitaplar',
+  q_tech: 'teknolojik aletler',
+  q_home: 'ev dekorasyon',
+  q_other: 'hediye fikirleri',
 };
 
 const DICTS: Record<Lang, Dict> = { de, en, tr };

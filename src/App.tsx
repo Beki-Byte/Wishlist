@@ -11,6 +11,7 @@ import AddItem from './pages/AddItem';
 import ItemDetail from './pages/ItemDetail';
 import Shared from './pages/Shared';
 import More from './pages/More';
+import Discover from './pages/Discover';
 
 function Members({ children }: { children: ReactNode }) {
   const { user, ready } = useAuth();
@@ -44,6 +45,7 @@ export default function App() {
                 <Route path="/lists" element={<Members><Lists /></Members>} />
                 <Route path="/add" element={<Members><AddItem /></Members>} />
                 <Route path="/item/:listId/:itemId" element={<Members><ItemDetail /></Members>} />
+                <Route path="/discover" element={<Members><Discover /></Members>} />
                 <Route path="/more" element={<Members><More /></Members>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
